@@ -13,7 +13,9 @@
   --paper:    #f5f1e6;
   --ink:      #0c2a1c;
   --accent:   #e8c987;          /* champagne gold */
-  --gold:     #e6b84f;          /* richer gold: stars, phone, taps */
+  --gold:     #e6b84f;          /* richer gold: phone, accents */
+  --ganja:    #3fd07a;          /* weed-leaf green: the leaf motif */
+  --ganja-2:  #7be39c;
 
   --f-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --f-script:  "Great Vibes", "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
@@ -82,7 +84,7 @@ svg { display: block; }
   display: grid; place-items: center; margin-bottom: 8px;
   box-shadow: 0 0 34px rgba(230,184,79,.28), inset 0 0 18px rgba(230,184,79,.08);
 }
-.gate__star { width: 28px; height: 28px; fill: var(--gold); filter: drop-shadow(0 0 8px rgba(230,184,79,.7)); animation: gateTwinkle 2.6s var(--ease-in-out) infinite; }
+.gate__star { width: 28px; height: 28px; fill: var(--ganja); filter: drop-shadow(0 0 8px rgba(63,208,122,.7)); animation: gateTwinkle 2.6s var(--ease-in-out) infinite; }
 @keyframes gateTwinkle { 0%,100% { transform: scale(.78) rotate(-8deg); opacity: .75; } 50% { transform: scale(1.12) rotate(8deg); opacity: 1; } }
 .gate__qr { margin-top: 10px; padding: 14px; border-radius: 16px; background: var(--mint); line-height: 0; border: 2px solid var(--gold); }
 .gate__qr svg, .gate__qr img { width: 168px; height: 168px; }
@@ -125,9 +127,9 @@ svg { display: block; }
 .scene--wait .wait { flex: 1; width: 100%; align-content: center; padding-top: 10px; }
 .scene--wait .display--xl { font-size: clamp(44px, 13.5vw, 64px); }
 .radiate { position: relative; flex: none; width: 168px; height: 168px; display: grid; place-items: center; }
-.radiate__core { width: 54px; height: 54px; fill: var(--gold); filter: drop-shadow(0 0 14px rgba(230,184,79,.85)) drop-shadow(0 0 44px rgba(230,184,79,.35)); animation: orbPulse 3s var(--ease-in-out) infinite; }
+.radiate__core { width: 54px; height: 54px; fill: var(--ganja); filter: drop-shadow(0 0 14px rgba(63,208,122,.85)) drop-shadow(0 0 44px rgba(63,208,122,.35)); animation: orbPulse 3s var(--ease-in-out) infinite; }
 .radiate__ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; opacity: 0; transform-origin: 50% 54%; animation: starRing 4.2s var(--ease-out) infinite; }
-.radiate__ring path { stroke: var(--gold); stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.radiate__ring path { stroke: var(--ganja); stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .radiate__ring:nth-child(2) { animation-delay: 1.4s; }
 .radiate__ring:nth-child(3) { animation-delay: 2.8s; }
 @keyframes starRing { 0% { transform: scale(.14) rotate(0deg); opacity: .85; } 100% { transform: scale(1.15) rotate(14deg); opacity: 0; } }
@@ -137,7 +139,7 @@ svg { display: block; }
 .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; margin: 14px 0 4px; }
 .cd .unit b { font-size: 36px; }
 .cd .unit span { font-size: 10px; letter-spacing: .12em; }
-.closed__star { width: 44px; height: 44px; fill: var(--gold); filter: drop-shadow(0 0 16px rgba(230,184,79,.6)); animation: gateTwinkle 3.2s var(--ease-in-out) infinite; margin-bottom: 10px; }
+.closed__star { width: 44px; height: 44px; fill: var(--ganja); filter: drop-shadow(0 0 16px rgba(63,208,122,.6)); animation: gateTwinkle 3.2s var(--ease-in-out) infinite; margin-bottom: 10px; }
 .scene--wait.is-leaving { opacity: 0; transform: translateY(-16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
 
 /* preview switcher (only when schedule.allowPreview is true) */
@@ -232,8 +234,8 @@ svg { display: block; }
 
 .orb { position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
 .orb__star {
-  width: 36px; height: 36px; fill: var(--gold);
-  filter: drop-shadow(0 0 14px rgba(230,184,79,.85)) drop-shadow(0 0 42px rgba(230,184,79,.35));
+  width: 36px; height: 36px; fill: var(--ganja);
+  filter: drop-shadow(0 0 14px rgba(63,208,122,.85)) drop-shadow(0 0 42px rgba(63,208,122,.35));
   animation: orbPulse 3s var(--ease-in-out) infinite;
 }
 .orb i {
@@ -330,12 +332,12 @@ svg { display: block; }
 .quote__line { font: 500 clamp(21px, 6vw, 25px)/1.5 var(--f-display); font-style: italic; color: var(--ink); }
 
 .starrow { display: flex; justify-content: center; gap: 16px; margin-top: 46px; }
-.starrow svg { width: 18px; height: 18px; fill: var(--gold); animation: gateTwinkle 2.6s var(--ease-in-out) infinite; }
+.starrow svg { width: 18px; height: 18px; fill: var(--ganja); animation: gateTwinkle 2.6s var(--ease-in-out) infinite; }
 .starrow svg:nth-child(2) { animation-delay: .5s; width: 24px; height: 24px; margin-top: -4px; }
 .starrow svg:nth-child(3) { animation-delay: 1s; }
 
 .lang { position: relative; margin-top: 48px; padding: 30px 22px 26px; border-radius: 24px; background: var(--forest); color: var(--mint); text-align: center; overflow: hidden; }
-.lang__star { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; fill: var(--gold); animation: gateTwinkle 2.6s var(--ease-in-out) infinite; }
+.lang__star { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; fill: var(--ganja); animation: gateTwinkle 2.6s var(--ease-in-out) infinite; }
 .lang > :not(.lang__star) { opacity: 0; transform: translateY(10px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
 .lang.in > :not(.lang__star) { opacity: 1; transform: none; }
 .lang.in > :nth-child(3) { transition-delay: 160ms; }
@@ -386,7 +388,7 @@ svg { display: block; }
 }
 .seal__half--l { clip-path: polygon(0 0, 54% 0, 46% 30%, 56% 55%, 44% 78%, 52% 100%, 0 100%); }
 .seal__half--r { clip-path: polygon(54% 0, 100% 0, 100% 100%, 52% 100%, 44% 78%, 56% 55%, 46% 30%); }
-.seal__mark { position: absolute; inset: 20px; fill: rgba(120,80,20,.55); pointer-events: none; transition: opacity 250ms ease; }
+.seal__mark { position: absolute; inset: 20px; fill: rgba(10,70,35,.6); pointer-events: none; transition: opacity 250ms ease; }
 .seal:active { animation: none; transform: scale(.95); }
 .seal__hint { margin-top: 26px; text-align: center; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--sage); animation: hintFade 2.6s ease-in-out infinite; }
 @keyframes hintFade { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
@@ -441,7 +443,7 @@ svg { display: block; }
 .envelope__card { top: 8%; height: 84%; margin: 0 7%; left: 0; right: 0; border-radius: 4px; background: var(--paper); transform: translateY(0); transition: transform 900ms var(--ease-in-out) 500ms; }
 .envelope__front { inset: 0; border-radius: 8px; background: linear-gradient(160deg, #1c6648, #134b36); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
 .envelope__flap { top: 0; height: 60%; background: linear-gradient(180deg, #1f6b4d, #164f39); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 800ms var(--ease-in-out); z-index: 3; border-radius: 8px 8px 0 0; }
-.envelope__star { left: 50%; right: auto; top: 44%; width: 38px; height: 38px; margin-left: -19px; z-index: 4; fill: var(--accent); filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); transition: opacity 300ms ease, transform 500ms var(--ease-out); animation: sealBeat 2.4s var(--ease-in-out) infinite; }
+.envelope__star { left: 50%; right: auto; top: 44%; width: 38px; height: 38px; margin-left: -19px; z-index: 4; fill: var(--ganja); filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); transition: opacity 300ms ease, transform 500ms var(--ease-out); animation: sealBeat 2.4s var(--ease-in-out) infinite; }
 .envelope__btn:active { animation-play-state: paused; }
 .envelope.is-open .envelope__btn { animation: none; pointer-events: none; }
 .envelope.is-open .envelope__flap { transform: rotateX(180deg); z-index: 0; transition: transform 800ms var(--ease-in-out), z-index 0s 320ms; }
@@ -491,3 +493,39 @@ svg { display: block; }
   .is-entering { animation: fadeOnly 500ms ease both; }
   @keyframes fadeOnly { from { opacity: 0; } to { opacity: 1; } }
 }
+
+
+/* ==========================================================================
+   The Don on Mount Koh Samui (hero) and the chai-stall card
+   ========================================================================== */
+.don { margin: -34px calc(var(--pad) * -1) 34px; position: relative; }
+.don__sky { position: absolute; z-index: 3; top: 0; left: 0; right: 0; padding: calc(var(--safe-t) + 70px) var(--pad) 0; text-align: center; pointer-events: none; }
+.don__kicker { font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #1d4d36; }
+.don__title { margin-top: 6px; font: 600 clamp(40px, 12.5vw, 62px)/.95 var(--f-display); font-style: italic; letter-spacing: -0.02em; color: #0a2a1c; text-wrap: balance; text-shadow: 0 2px 22px rgba(255,255,255,.45); }
+.don__sub { margin-top: 10px; font-size: 14px; color: #1d4d36; font-weight: 500; }
+.don__photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #aab0b4; }
+.don__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.don__photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(to bottom, transparent, var(--forest-2)); pointer-events: none; }
+.don__crown { position: absolute; z-index: 2; width: 13%; left: 27.5%; top: 38.6%; transform: rotate(-8deg); filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); animation: crownBob 3.6s var(--ease-in-out) infinite; }
+@keyframes crownBob { 0%,100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(-4px); } }
+.don__tag { position: absolute; z-index: 2; left: 14px; bottom: 26px; padding: 7px 12px; border-radius: 999px; background: rgba(5,15,10,.72); backdrop-filter: blur(6px); color: var(--mint); font-size: 12px; font-weight: 600; letter-spacing: .08em; border: 1px solid rgba(63,208,122,.5); }
+.don__mount { position: relative; margin-top: -2px; background: var(--forest-2); }
+.don__mount svg { width: 100%; height: auto; display: block; overflow: visible; }
+.don__flag { transform-origin: 180px 8px; animation: flagWave 2.4s var(--ease-in-out) infinite; }
+@keyframes flagWave { 0%,100% { transform: skewY(0deg); } 50% { transform: skewY(-6deg); } }
+.don__name { position: absolute; left: 0; right: 0; top: 46%; text-align: center; font: 700 clamp(26px, 9vw, 40px)/1 var(--f-display); letter-spacing: .32em; text-indent: .32em; color: var(--mint); text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+.scene--about .kicker { margin-top: 6px; }
+
+/* chai stall */
+.tea { position: relative; width: 100%; margin-top: 10px; padding-top: 112px; }
+.tea svg { width: 100%; height: auto; display: block; border-radius: 12px; background: linear-gradient(#bfe9df, #f5f1e6 70%); }
+.bubble { position: absolute; z-index: 2; margin: 0; padding: 9px 12px; border-radius: 16px; background: #fff; color: #12301f; font-size: 13.5px; line-height: 1.3; font-weight: 600; box-shadow: 0 6px 18px -8px rgba(0,0,0,.4); border: 2px solid #134b36; text-align: left; }
+.bubble::after { content: ""; position: absolute; width: 14px; height: 14px; background: #fff; border-right: 2px solid #134b36; border-bottom: 2px solid #134b36; transform: rotate(45deg); bottom: -9px; }
+.bubble--1 { top: 0; left: 0; width: 66%; }
+.bubble--1::after { left: 36%; }
+.bubble--2 { top: 62px; right: 0; width: 58%; background: #e6f3e9; }
+.bubble--2::after { left: 10%; background: #e6f3e9; }
+.steam { animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { 0%,100% { opacity: .3; transform: translateY(2px); } 50% { opacity: .9; transform: translateY(-3px); } }
+.card .card__msg { text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .don__crown, .don__flag, .steam { animation: none !important; } }

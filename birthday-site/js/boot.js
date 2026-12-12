@@ -19,15 +19,15 @@
     } catch (e) { B.$("#gateQr").hidden = true; }
   }
 
-  /* every tap or click leaves a little golden star */
-  var STAR_PATH = "M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.8l1.4-6.8L2.2 9.3l6.9-.8z";
+  /* every tap or click leaves a little weed leaf */
+  var STAR_PATH = "M12 17.5Q16.65 9.75 12 2Q7.35 9.75 12 17.5ZM12 17.5Q18.82 14.46 19.34 7.01Q12.53 10.05 12 17.5ZM12 17.5Q11.47 10.05 4.66 7.01Q5.18 14.46 12 17.5ZM12 17.5Q17.5 18.56 21.02 14.22Q15.53 13.15 12 17.5ZM12 17.5Q8.47 13.15 2.98 14.22Q6.5 18.56 12 17.5ZM11.55 17L12.45 17L12.45 23L11.55 23Z";
   function gateVisible() { return getComputedStyle(document.getElementById("gate")).display !== "none"; }
   function domStar(x, y, size, dx, dy, delay) {
     var el = document.createElement("span");
     el.setAttribute("aria-hidden", "true");
     el.style.cssText = "position:fixed;left:" + (x - size / 2) + "px;top:" + (y - size / 2) + "px;width:" + size + "px;height:" + size +
       "px;pointer-events:none;z-index:1100;will-change:transform,opacity";
-    el.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path fill="#e6b84f" d="' + STAR_PATH + '"/></svg>';
+    el.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path fill="#3fd07a" d="' + STAR_PATH + '"/></svg>';
     document.body.appendChild(el);
     var end = B.reduce ? "translate(0,0) scale(1)" : "translate(" + dx + "px," + dy + "px) scale(1.1) rotate(" + (dx > 0 ? 90 : -90) + "deg)";
     var a = el.animate([
@@ -58,7 +58,7 @@
 
     B.applyTheme();
     B.bindText(document);
-    document.title = "Happy Birthday, " + (cfg.firstName || cfg.name || "") + " ✦";
+    document.title = "Happy Birthday, " + (cfg.firstName || cfg.name || "") + " 🌿";
 
     drawGate();
     B.fx.init();

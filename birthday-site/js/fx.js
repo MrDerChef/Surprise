@@ -7,7 +7,8 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   B.reduce = reduce;
 
-  var COLORS = ["#e8c987", "#f6e2b3", "#e6f3e9", "#9fc3a8", "#f0c96a", "#c9a35a", "#ffffff"];
+  var COLORS = ["#3fd07a", "#7be39c", "#2f9e57", "#e8c987", "#f0c96a", "#e6f3e9", "#ffffff"];
+  var GREENS = ["#3fd07a", "#7be39c", "#2f9e57", "#a6f0bd"];
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var pick = function (arr) { return arr[(Math.random() * arr.length) | 0]; };
 
@@ -32,16 +33,11 @@
     glow.width = glow.height = 64;
     var g = glow.getContext("2d");
     var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, "rgba(255,236,170,.55)");
-    gr.addColorStop(0.35, "rgba(232,201,135,.2)");
-    gr.addColorStop(1, "rgba(232,201,135,0)");
+    gr.addColorStop(0, "rgba(160,255,190,.55)");
+    gr.addColorStop(0.35, "rgba(63,208,122,.2)");
+    gr.addColorStop(1, "rgba(63,208,122,0)");
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
-    g.fillStyle = "#fff1c2"; g.beginPath();
-    for (var i = 0; i < 10; i++) {
-      var r = i % 2 ? 7 : 16, an = -Math.PI / 2 + i * Math.PI / 5;
-      g[i ? "lineTo" : "moveTo"](32 + Math.cos(an) * r, 33 + Math.sin(an) * r);
-    }
-    g.closePath(); g.fill();
+    g.fillStyle = "#e9ffd9"; g.beginPath(); g.arc(32, 32, 5, 0, 6.283); g.fill();
   }
 
   function seedAmbient() {
@@ -162,14 +158,14 @@
     else { fxRunning = false; fxCtx.clearRect(0, 0, W, H); }
   }
 
+  var LEAF = typeof Path2D !== "undefined" ? new Path2D("M12 17.5Q16.65 9.75 12 2Q7.35 9.75 12 17.5ZM12 17.5Q18.82 14.46 19.34 7.01Q12.53 10.05 12 17.5ZM12 17.5Q11.47 10.05 4.66 7.01Q5.18 14.46 12 17.5ZM12 17.5Q17.5 18.56 21.02 14.22Q15.53 13.15 12 17.5ZM12 17.5Q8.47 13.15 2.98 14.22Q6.5 18.56 12 17.5ZM11.55 17L12.45 17L12.45 23L11.55 23Z") : null;
   function star(x, y, r, rot, c, a) {
     fxCtx.save(); fxCtx.translate(x, y); fxCtx.rotate(rot);
-    fxCtx.globalAlpha = a; fxCtx.fillStyle = c; fxCtx.beginPath();
-    for (var i = 0; i < 10; i++) {
-      var rr = i % 2 ? r * 0.45 : r, an = -Math.PI / 2 + i * Math.PI / 5;
-      fxCtx[i ? "lineTo" : "moveTo"](Math.cos(an) * rr, Math.sin(an) * rr);
-    }
-    fxCtx.closePath(); fxCtx.fill(); fxCtx.restore();
+    fxCtx.globalAlpha = a; fxCtx.fillStyle = c;
+    var k = r / 9;
+    fxCtx.scale(k, k); fxCtx.translate(-12, -13);
+    if (LEAF) fxCtx.fill(LEAF); else { fxCtx.beginPath(); fxCtx.arc(12, 13, 8, 0, 6.283); fxCtx.fill(); }
+    fxCtx.restore();
   }
 
   function explode(x, y, c) {
@@ -224,28 +220,28 @@
       for (var i = 0; i < n; i++) {
         var a = rnd(0, 6.283), s = rnd(0.8, 4.2);
         parts.push({ k: "star", x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 0.6, g: 0.04, drag: 0.95,
-                     w: rnd(3, 7), rot: rnd(0, 6.28), vr: rnd(-0.08, 0.08), c: pick(["#e6b84f", "#f0c96a", "#f6dc9a"]), life: 1, decay: rnd(0.012, 0.024) });
+                     w: rnd(3, 7), rot: rnd(0, 6.28), vr: rnd(-0.08, 0.08), c: pick(GREENS), life: 1, decay: rnd(0.012, 0.024) });
       }
       ensureLoop();
     },
 
     /* one bigger golden star plus a few small ones, for taps and clicks */
     star: function (x, y) {
-      parts.push({ k: "star", x: x, y: y - 6, vx: 0, vy: -0.9, g: -0.02, drag: 0.96, w: 13, rot: 0, vr: 0.05, c: "#e6b84f", life: 1, decay: 0.03 });
+      parts.push({ k: "star", x: x, y: y - 6, vx: 0, vy: -0.9, g: -0.02, drag: 0.96, w: 13, rot: 0, vr: 0.05, c: "#3fd07a", life: 1, decay: 0.03 });
       if (!reduce) for (var i = 0; i < 6; i++) {
         var a = (i / 6) * 6.283 + rnd(-0.3, 0.3), s = rnd(1.4, 3.2);
         parts.push({ k: "star", x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 0.03, drag: 0.93,
-                     w: rnd(3.5, 6), rot: rnd(0, 6.28), vr: rnd(-0.1, 0.1), c: "#f0c96a", life: 1, decay: rnd(0.028, 0.045) });
+                     w: rnd(3.5, 6), rot: rnd(0, 6.28), vr: rnd(-0.1, 0.1), c: pick(GREENS), life: 1, decay: rnd(0.028, 0.045) });
       }
       ensureLoop();
     },
 
-    /* golden stars floating up (kept under the old name "hearts" so callers still work) */
+    /* weed leaves floating up (kept under the old name "hearts" so callers still work) */
     hearts: function (x, y, count) {
       var n = Math.round((count || 14) * (reduce ? 0.4 : 1));
       for (var i = 0; i < n; i++) {
         parts.push({ k: "star", x: x + rnd(-30, 30), y: y + rnd(-10, 10), vx: rnd(-0.7, 0.7), vy: -rnd(1.4, 3.2), g: -0.012, drag: 0.992,
-                     w: rnd(6, 13), rot: rnd(0, 6.28), vr: rnd(-0.04, 0.04), c: pick(["#e6b84f", "#f0c96a", "#f6dc9a", "#e6f3e9"]), life: 1, decay: rnd(0.005, 0.009) });
+                     w: rnd(6, 13), rot: rnd(0, 6.28), vr: rnd(-0.04, 0.04), c: pick(GREENS.concat(["#e8c987"])), life: 1, decay: rnd(0.005, 0.009) });
       }
       ensureLoop();
     },

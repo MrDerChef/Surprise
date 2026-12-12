@@ -6,16 +6,16 @@
 window.BDAY_CONFIG = {
 
   /* ---------- Who is it for ---------- */
-  name: "Nusaiba Afsheen",
-  firstName: "Nusaiba",
-  nickname: "Kutty Scammer",           // used on the countdown screen
-  fromName: "Der Chef",                // signs the poem, the card and the final screen
-  birthdayLabel: "8 November",         // shown on the birthday card
+  name: "Gaurav Agrawal",
+  firstName: "Gaurav",
+  nickname: "Koh Samui ka Baap",      // used on the countdown screen
+  fromName: "Koh Samui Baap ka Beta",  // signs the poem, the card and the final screen
+  birthdayLabel: "14 December",         // shown on the birthday card
 
   /* Date of birth, used by the live age counter.
      Format: "YYYY-MM-DDTHH:MM:SS" in HER local time.
      (If you don't know the time of birth, keep T00:00:00.) */
-  dob: "2002-11-08T00:00:00",
+  dob: "1995-12-14T00:00:00",
 
   /* ---------- When the site is open (India time, +05:30) ----------
      Before "open"  : a live countdown screen.
@@ -25,35 +25,42 @@ window.BDAY_CONFIG = {
      allowPreview adds a little Countdown / Open / Closed switcher so you can test
      all three screens. Keep it FALSE for the version you send to her. */
   schedule: {
-    open:  "2026-11-08T00:00:00+05:30",
-    close: "2026-11-09T00:00:00+05:30",
+    open:  "2026-12-14T00:00:00+05:30",
+    close: "2026-12-15T00:00:00+05:30",
     allowPreview: false,
 
     wait: {
-      kicker: "Opens 8 November, 12:00 AM",
-      title: "Not yet, {nick}.",
-      line: "Your surprise is being processed. Estimated delivery: 8 November.",
-      note: "Peeking is allowed. Chargebacks are not."
+      kicker: "Opens 14 December, 12:00 AM",
+      title: "Abhi nahi, {nick}.",
+      line: "Your surprise is still rolling. Estimated delivery: 14 December. Sawasdee, thoda sabr.",
+      note: "Sabr ka phal meetha hota hai. Mai pen rai, bhai."
     },
     closed: {
       kicker: "Closed for the year",
       title: "Come back next year.",
-      line: "This page has been closed. The candle is out, the cake is gone, and it’s time to turn the page.",
-      foot: "Until then, keep shining, star."
+      line: "Chai khatam, party khatam. The island is quiet, the leaf is rolled, and the Don is resting.",
+      foot: "Happy Holidays & Happy New Year, Don. Sawasdee Pee Mai!"
     }
   },
 
   /* ---------- Scene 1: the question ---------- */
   quiz: {
-    hostNickname: "the Chef",
-    kicker: "Before anything else…",
+    hostNickname: "Koh Samui Baap ka Beta",
+    kicker: "Pehle ek sawaal…",
     question: "What does {host} call you?",
-    hint: "Five guesses. Press enter after each one.",
+    hint: "Paanch guesses. Har ek ke baad enter dabao.",
     boxes: 5,
     placeholders: ["Guess 1", "Guess 2", "Guess 3", "Guess 4", "Guess 5"],
-    successTitle: "All 5 are right!",
-    successLine: "Of course they are. Come in, there’s more.",
+    successTitle: "Sab 5 sahi hain!",
+    successLine: "Obviously. Chalo andar, Don, aage aur hai.",
     startLabel: "Tap to begin"
+  },
+
+  /* ---------- The Don on Mount Koh Samui (top of the next scene) ---------- */
+  hero: {
+    kicker: "Sawasdee, bhai",
+    title: "Don of Koh Samui",
+    sub: "Koh Samui ka Baap, on his rock throne."
   },
 
   /* ---------- Where the answers go: your email (Web3Forms) ----------
@@ -64,86 +71,95 @@ window.BDAY_CONFIG = {
     subject: "Birthday site: {first}’s answers"
   },
 
-  /* ---------- Scene 2: about her (with the live age counter) ---------- */
+  /* ---------- Scene 2: about him (with the live age counter) ---------- */
   about: {
     kicker: "A little about you",
     title: "Meet {first}.",
     paragraphs: [
-      "The girl who made me laugh, think, listen, rant, and showed me who I really am. 🥹",
-      "Who is saved in my contacts as “Potential Fraud” and “Suspected Spam”. Fraud is half right: she is, after all, a Frau (a woman, in German 😛). Spam, I now understand: messages delivered, read at her leisure, replied to in a later quarter, and forgotten before the reply. 😛"
+      "Friendly to everyone, jolly with everyone, and the easiest person to hang out with. Even when we work on different things, bhai, we still find a way to chill together. 🌿",
+      "Lazy? Haan. But creative-lazy, which is a whole different level. Why do the hard way when one jugaad, one shortcut and a lot of smart tools can finish the work for you? Efficiency ka Baap. 😎",
+      "Two trips so far, Thailand and Shimoga, and both times the vibe was the same: mai pen rai, no tension, sab chill."
     ],
     counterTitle: "You’ve been lighting up the world for",
-    counterNote: "and this clock is ticking live, right now, just for you."
+    counterNote: "and this clock is ticking live, right now. Zyada soch mat, bas chill kar."
   },
 
-  /* ---------- Scene 3: what she's been in my life ---------- */
+  /* ---------- Scene 3: what he's been in my life ---------- */
   life: {
-    kicker: "And in my life",
+    kicker: "Aur meri life mein",
     title: "What you’ve been.",
-    paragraphs: [],                       // add your own lines here if you ever want some
+    paragraphs: [],
 
-    /* the "In English / In poetry" block */
     quote: {
-      enLabel: "In English, we say:",
-      en: "“You are my favorite person.”",
-      poLabel: "In poetry, we say:",
+      enLabel: "Hindi mein bolein toh:",
+      en: "“Tu apna bhai hai, bhai.”",
+      poLabel: "Thai-Hinglish poetry mein:",
       lines: [
-        "You are my north, my south,",
-        "my east and my west. The calm",
-        "in my chaos, the peace in all",
-        "the rest. My noon, my midnight,",
-        "my silence, my song. My safe",
-        "place, when I can’t stay strong.",
-        "You are the light",
-        "that carries me through.",
-        "Thank you for being you."
+        "You are my chill, my chai,",
+        "my sawasdee, my yaar.",
+        "The calm in my chaos,",
+        "the green in my jar.",
+        "Mai pen rai is your anthem,",
+        "jugaad is your art.",
+        "Thank you for being you, bhai,",
+        "mere Koh Samui ke dil ka heart."
       ]
     },
 
-    /* the Duolingo card */
+    /* the Hindi / Thai card */
     duo: {
-      kicker: "Our Duolingo streak",
-      enTag: "In English",
-      en: "Boss",
-      deTag: "Auf Deutsch",
-      de: "Chef",
-      line: "Two languages, one title, and a streak neither of us is allowed to break."
+      kicker: "Our language lesson",
+      hiTag: "In Hindi",
+      hi: "बाप",
+      thTag: "In Thai (por)",
+      th: "พ่อ",
+      line: "Two languages, one title: Koh Samui ka Baap. Unofficially Don."
     }
   },
 
   /* ---------- Scene 4: the poem ---------- */
   poem: {
-    kicker: "I wrote something for you",
-    sealHint: "Tap the seal",
+    kicker: "Ek chhoti si kavita",
+    sealHint: "Tap the leaf",
     title: "For {first}",
     /* One string per line. Use "" for a blank line between stanzas. */
     lines: [
-      "To the girl born in November,",
-      "whom I always like to remember.",
-      "Has eyes that glow like amber,",
-      "looks like princess Aurora upon slumber.",
+      "Sawasdee, Gaurav, Don of the sand,",
+      "Koh Samui ka Baap, king of the land.",
+      "Kaam kal karenge, aaj bas chill,",
+      "Deadlines get nervous, you’re just that still.",
       "",
-      "With a voice as soft as gentle timbre,",
-      "Has a smile that brings light to my chamber.",
-      "A kind friend and a valued team member,",
-      "Happy birthday, may every dream come true by next November!"
+      "Lazy by nature, creative by art,",
+      "Ek jugaad, ek shortcut, and boom: tu hai smart.",
+      "Thailand aur Shimoga, two trips so far,",
+      "Next one’s a chai tapri, wherever we are.",
+      "",
+      "Mai pen rai, bhai, is your mantra of peace,",
+      "One little green leaf, and your worries release.",
+      "Another lap round the sun, now thirty-one,",
+      "Still jolly, still chill, still number one.",
+      "",
+      "So happy birthday, Don, chok dee, mere yaar,",
+      "Koh Samui ka Baap, our forever superstar."
     ],
     signoff: "-{from}",
     /* a little footnote under the signature */
-    ps: "P.S. Four months, two lines a month. Final version. Almost nothing rhymes with November, and I used all of it.",
-    continueLabel: "One last thing"
+    ps: "P.S. Yeh poem likhne mein do chai aur ek jugaad lagi. Zero leaves were harmed.",
+    continueLabel: "Ek last cheez"
   },
 
   /* ---------- Scene 5: finale ---------- */
   finale: {
     envelopeHint: "Tap to open",
-    cardTitle: "Alles Gute zum Geburtstag",
-    cardMessage: "Your name means “noble blessing,” and you live up to it daily. May you keep showering light on everyone around you.",
+    cardTitle: "Janamdin Mubarak, Don",
+    cardMessage: "Ek hi sawaal hai, Don:",
+    teaQ: "Bhai, Thailand mein apni chai ki tapri kab shuru karein? 🍵",
+    teaA: "Pehle ek chai, phir plan. Mai pen rai! 😎🌿",
     wishButton: "Make a wish",
-    cakeHint: "Tap the flames to blow them out",
-    micLabel: "or blow into your mic",
-    afterBlow: "May every wish come true.",
-    afterExtra: "Happy Diwali, and enjoy the Bangalore days.",
+    cakeHint: "Flames pe tap karo, phook maaro",
+    micLabel: "ya mic mein phook maaro",
+    afterBlow: "Har wish poori ho. Mai pen rai, bhai.",
+    afterExtra: "Happy Holidays aur Happy New Year! Sawasdee Pee Mai 🌴",
     afterSign: "-{from}",
     candles: 3
   },
@@ -156,8 +172,8 @@ window.BDAY_CONFIG = {
 
   /* ---------- Desktop gate ---------- */
   gate: {
-    title: "Good things come in small screens.",
-    text: "This one was tailored to fit a pocket, not a monitor. Scan the code and let it unfold in your hands.",
+    title: "Yeh phone ke liye hai, bhai.",
+    text: "This one was tailored to fit a pocket, not a monitor. Scan the code, chill, and let it unfold in your hands.",
     scanHint: "Point your phone’s camera here"
   },
 

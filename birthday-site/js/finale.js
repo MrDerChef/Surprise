@@ -36,6 +36,8 @@
     B.$("#afterFrom").textContent = B.fmt(F.afterSign || "-{from}");
     B.$(".envelope__to").textContent = "";
     B.$("#cake").innerHTML = cakeSvg(F.candles || 3);
+    B.$("#teaQ").textContent = B.fmt(F.teaQ || "");
+    B.$("#teaA").textContent = B.fmt(F.teaA || "");
 
     B.$("#envBtn").addEventListener("click", openEnvelope);
     B.$("#wishBtn").addEventListener("click", showCake);
